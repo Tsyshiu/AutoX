@@ -72,7 +72,7 @@ private const val DOWNLOAD_ADDRESS = "https://github.com/kkevsekk1/AutoX/release
 private const val FEEDBACK_ADDRESS = "https://github.com/kkevsekk1/AutoX/issues"
 
 @Composable
-fun DrawerPage() {
+fun DrawerPage(floatingWindowShowing: Boolean) {
     val context = LocalContext.current
     Column(
         Modifier
@@ -103,7 +103,7 @@ fun DrawerPage() {
             UsageStatsPermissionSwitch()
 
             Text(text = stringResource(id = R.string.text_script_record))
-            FloatingWindowSwitch()
+            FloatingWindowSwitch(floatingWindowShowing)
             VolumeDownControlSwitch()
             AutoBackupSwitch()
 
@@ -544,17 +544,19 @@ private fun VolumeDownControlSwitch() {
 }
 
 @Composable
-private fun FloatingWindowSwitch() {
+private fun FloatingWindowSwitch(isFloatingWindowShowing: Boolean) {
     val context = LocalContext.current
 
-    var isFloatingWindowShowing by remember {
-        mutableStateOf(FloatyWindowManger.isCircularMenuShowing())
-    }
+    // var isFloatingWindowShowing by remember {
+    //     mutableStateOf(FloatyWindowManger.isCircularMenuShowing())
+    // }
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
         onResult = {
             if (DrawOverlaysPermission.isCanDrawOverlays(context)) FloatyWindowManger.showCircularMenu()
-            isFloatingWindowShowing = FloatyWindowManger.isCircularMenuShowing()
+            DrawerViewModel.setFloatingWindowUiState(
+                FloatyWindowManger.isCircularMenuShowing()
+            )
         }
     )
     SwitchItem(
@@ -573,8 +575,7 @@ private fun FloatingWindowSwitch() {
                 if (DrawOverlaysPermission.isCanDrawOverlays(context)) FloatyWindowManger.showCircularMenu()
                 else launcher.launchCanDrawOverlaysSettings(context.packageName)
             }
-            isFloatingWindowShowing = FloatyWindowManger.isCircularMenuShowing()
-            Pref.setFloatingMenuShown(isFloatingWindowShowing)
+            DrawerViewModel.setFloatingWindowUiState(FloatyWindowManger.isCircularMenuShowing())
         }
     )
 }

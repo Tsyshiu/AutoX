@@ -10,6 +10,8 @@ import com.stardust.autojs.util.FloatingPermission;
 import com.stardust.enhancedfloaty.FloatyService;
 import com.stardust.enhancedfloaty.FloatyWindow;
 
+import org.autojs.autojs.Pref;
+import org.autojs.autojs.ui.main.drawer.DrawerViewModel;
 import org.autojs.autoxjs.R;
 
 import java.lang.ref.WeakReference;
@@ -66,6 +68,7 @@ public class FloatyWindowManger {
         if (menu != null)
             menu.close();
         sCircularMenu = null;
+        DrawerViewModel.setFloatingWindowUiState(false);
     }
 
     public static int getWindowType() {

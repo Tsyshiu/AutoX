@@ -101,12 +101,14 @@ import org.autojs.autojs.ui.floating.FloatyWindowManger
 import org.autojs.autojs.ui.main.components.DocumentPageMenuButton
 import org.autojs.autojs.ui.main.components.LogButton
 import org.autojs.autojs.ui.main.drawer.DrawerPage
+import org.autojs.autojs.ui.main.drawer.DrawerViewModel
 import org.autojs.autojs.ui.main.scripts.ScriptListFragment
 import org.autojs.autojs.ui.main.task.TaskManagerFragmentKt
 import org.autojs.autojs.ui.main.web.EditorAppManager
 import org.autojs.autojs.ui.util.launchActivity
 import org.autojs.autojs.ui.widget.fillMaxSize
 import org.autojs.autoxjs.R
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 
 data class BottomNavigationItem(val icon: Int, val label: String)
@@ -137,7 +139,7 @@ class MainActivity : FragmentActivity() {
 
         if (Pref.isFloatingMenuShown() && !FloatyWindowManger.isCircularMenuShowing()) {
             if (DrawOverlaysPermission.isCanDrawOverlays(this)) FloatyWindowManger.showCircularMenu()
-            else Pref.setFloatingMenuShown(false)
+            else DrawerViewModel.setFloatingWindowUiState(false)
         }
         setContent {
             scope = rememberCoroutineScope()
@@ -375,7 +377,7 @@ fun MainPage(
             }
         },
         drawerContent = {
-            DrawerPage()
+            DrawerPage(DrawerViewModel.isFloatingWindowShowing)
         },
 
         ) {

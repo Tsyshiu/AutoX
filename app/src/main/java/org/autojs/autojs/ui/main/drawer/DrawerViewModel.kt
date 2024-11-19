@@ -17,9 +17,10 @@ import kotlinx.coroutines.withContext
 import org.autojs.autojs.Pref
 import org.autojs.autojs.core.model.github.GithubReleaseInfo
 import org.autojs.autojs.core.network.VersionService2
+import org.autojs.autojs.ui.floating.FloatyWindowManger
+import org.autojs.autoxjs.BuildConfig
 import org.autojs.autoxjs.R
 import java.io.File
-import org.autojs.autoxjs.BuildConfig
 
 class DrawerViewModel(private val context: Application) : AndroidViewModel(context) {
 
@@ -34,7 +35,7 @@ class DrawerViewModel(private val context: Application) : AndroidViewModel(conte
 
                 var isLatestVersion = releaseInfo.isLatestVersion()
                 if (isLatestVersion == null) {
-                    //Get release list
+                    // Get release list
                     VersionService2.getGithubReleaseInfoList()
                         .firstOrNull { it.targetCommitish == "dev-test" && !it.prerelease }?.let {
                             releaseInfo = it
@@ -42,7 +43,7 @@ class DrawerViewModel(private val context: Application) : AndroidViewModel(conte
                         }
                 }
                 if (isLatestVersion == null) {
-                    //Can't find information
+                    // Can't find information
                     showToast(
                         context.getString(
                             R.string.text_check_update_error,
@@ -52,10 +53,10 @@ class DrawerViewModel(private val context: Application) : AndroidViewModel(conte
                     return@launch
                 }
                 if (isLatestVersion == true) {
-                    //is the latest version
+                    // is the latest version
                     showToast(context.getString(R.string.text_is_latest_version))
                 } else {
-                    //new version
+                    // new version
                     githubReleaseInfo = releaseInfo
                     onUpdate()
                 }
@@ -141,5 +142,16 @@ class DrawerViewModel(private val context: Application) : AndroidViewModel(conte
 
     private fun showToast(message: String) {
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+    }
+
+    companion object {
+        var isFloatingWindowShowing by mutableStateOf(FloatyWindowManger.isCircularMenuShowing())
+            private set
+
+        @JvmStatic
+        fun setFloatingWindowUiState(showing: Boolean) {
+            isFloatingWindowShowing = showing
+            Pref.setFloatingMenuShown(showing)
+        }
     }
 }

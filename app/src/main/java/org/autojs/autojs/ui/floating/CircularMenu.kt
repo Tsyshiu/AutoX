@@ -10,6 +10,7 @@ import com.afollestad.materialdialogs.MaterialDialog
 import com.makeramen.roundedimageview.RoundedImageView
 import com.stardust.app.DialogUtils
 import com.stardust.autojs.core.record.Recorder
+import com.stardust.autojs.runtime.api.Floaty
 import com.stardust.enhancedfloaty.FloatyService
 import com.stardust.enhancedfloaty.FloatyWindow
 import com.stardust.util.ClipboardUtil
@@ -272,7 +273,7 @@ class CircularMenu(context: Context) : Recorder.OnStateChangedListener, CaptureA
                 ::copyActivityName,
                 ::openLauncher,
                 ::togglePointerLocation,
-                ::close,
+                FloatyWindowManger::hideCircularMenu,
             )
             .title(R.string.text_more)
             .build()
